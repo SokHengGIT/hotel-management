@@ -30,6 +30,10 @@
                             class="px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('room-types.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100' }}">
                             Room Types
                         </a>
+                        <a href="{{ route('rooms.index') }}"
+                            class="px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('rooms.*') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Rooms
+                        </a>
                     </div>
                 </div>
 

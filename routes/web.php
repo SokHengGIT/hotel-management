@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RoomTypeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RoomController;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
@@ -22,4 +23,6 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::resource('room-types', RoomTypeController::class);
+
+    Route::resource('rooms', RoomController::class);
 });
