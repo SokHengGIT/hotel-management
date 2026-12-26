@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+
 class UpdateRoomRequest extends FormRequest
 {
     public function authorize(): bool
@@ -19,7 +20,7 @@ class UpdateRoomRequest extends FormRequest
                 'required', 
                 'string', 
                 'max:20', 
-                Rule::unique('rooms','room_number')->ignore($this->route('room'))],
+                Rule::unique('rooms', 'room_number')->ignore($this->route('room'))],
             'room_name'    => ['required', 'string', 'max:100'],
             'floor'        => ['required', 'integer', 'min:1', 'max:200'],
             'status'       => ['required', Rule::in(['available', 'occupied', 'maintenance'])],
